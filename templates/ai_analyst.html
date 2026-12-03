@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Analyst Chat{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <h4 class="sidebar-brand">✦ AI Analyst</h4>
+
+        <hr>
+
+        <a href="/" class="sidebar-link">🏠 Home</a>
+
+        <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+
+        <a href="/data-explorer" class="sidebar-link">📁 Data Explorer</a>
+
+        <a href="/eda" class="sidebar-link">📈 EDA Analysis</a>
+
+        <a href="/ai-analyst" class="sidebar-link active">
+            🤖 AI Analyst
+        </a>
+
+    </aside>
+
+
+    <main class="dashboard-main ai-main">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <h2>AI Data Analyst</h2>
+
+                <p class="text-secondary">
+                    Ask questions about your uploaded dataset.
+                </p>
+
+            </div>
+
+            <button class="btn btn-outline-primary"
+                    id="clearChat">
+
+                Clear Chat
+
+            </button>
+
+        </div>
+
+
+        <div class="content-card mt-3">
+
+            <div class="dataset-context">
+
+                <span class="status-dot"></span>
+
+                Dataset connected
+
+                <span class="text-secondary">
+                    | {{ filename }}
+                </span>
+
+            </div>
+
+
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="chat-message assistant-message">
+
+                    <div class="message-avatar">AI</div>
+
+                    <div class="message-content">
+
+                        <strong>AI Data Analyst</strong>
+
+                        <p>
+                            Hello! I have access to your uploaded dataset.
+                            Ask me anything about your data.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="suggestion-area">
+
+                <button class="suggestion-btn">
+                    Explain my dataset
+                </button>
+
+                <button class="suggestion-btn">
+                    Show average of numerical columns
+                </button>
+
+                <button class="suggestion-btn">
+                    Find top 5 records by salary
+                </button>
+
+                <button class="suggestion-btn">
+                    Show a histogram of salary
+                </button>
+
+            </div>
+
+
+            <form id="chatForm" class="chat-input-area">
+
+                <textarea
+                    id="userQuestion"
+                    placeholder="Ask something about your dataset..."
+                    rows="2"
+                    required
+                    maxlength="2000"></textarea>
+
+                <button type="submit"
+                        id="sendButton"
+                        class="btn btn-primary">
+
+                    Send ↑
+
+                </button>
+
+            </form>
+
+            <p class="text-secondary small mt-2">
+                AI-generated explanations should be checked
+                against the underlying data.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+{% endblock %}

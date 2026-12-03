@@ -1,0 +1,248 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Analyst | EDA{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h4 class="sidebar-brand">✦ AI Analyst</h4>
+
+        <hr>
+
+        <a href="/" class="sidebar-link">🏠 Home</a>
+
+        <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+
+        <a href="/data-explorer" class="sidebar-link">
+            📁 Data Explorer
+        </a>
+
+        <a href="#" class="sidebar-link">
+            🤖 AI Analyst
+        </a>
+        
+        <a href="/eda" class="sidebar-link active">
+            📈 EDA Analysis
+        </a>
+
+        <a href="#" class="sidebar-link">
+            📄 Reports
+        </a>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <h2>Exploratory Data Analysis</h2>
+
+                <p class="text-secondary">
+                    Automated statistical analysis and visualizations.
+                </p>
+
+            </div>
+
+            <a href="/dashboard" class="btn btn-primary">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div id="edaLoading" class="content-card mt-4">
+
+            <h5>Analyzing your dataset...</h5>
+
+            <p class="text-secondary">
+                Generating statistics, detecting outliers
+                and creating visualizations.
+            </p>
+
+        </div>
+
+
+        <div id="edaError" class="alert alert-danger mt-4"
+             style="display:none;">
+
+        </div>
+
+
+        <div id="edaContent" style="display:none;">
+
+            <!-- Insights -->
+
+            <div class="content-card mt-4">
+
+                <h4>Automated Data Insights</h4>
+
+                <p class="text-secondary">
+                    Statistical observations from your dataset.
+                </p>
+
+                <div id="insightsContainer"></div>
+
+            </div>
+
+
+            <!-- Statistical Analysis -->
+
+            <div class="content-card mt-4">
+
+                <h4>Numerical Statistical Analysis</h4>
+
+                <div class="table-responsive mt-3">
+
+                    <table class="table table-bordered">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Column</th>
+
+                                <th>Mean</th>
+
+                                <th>Median</th>
+
+                                <th>Std</th>
+
+                                <th>Min</th>
+
+                                <th>Max</th>
+
+                                <th>Skewness</th>
+
+                                <th>Kurtosis</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="statisticsTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Histograms -->
+
+            <div class="content-card mt-4">
+
+                <h4>Numerical Distributions</h4>
+
+                <div id="histogramContainer" class="eda-chart-grid"></div>
+
+            </div>
+
+
+            <!-- Box Plots -->
+
+            <div class="content-card mt-4">
+
+                <h4>Outlier Visualization</h4>
+
+                <div id="boxplotContainer" class="eda-chart-grid"></div>
+
+            </div>
+
+
+            <!-- Outlier Summary -->
+
+            <div class="content-card mt-4">
+
+                <h4>Outlier Detection Summary</h4>
+
+                <div class="table-responsive mt-3">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Column</th>
+
+                                <th>Lower Bound</th>
+
+                                <th>Upper Bound</th>
+
+                                <th>Outlier Count</th>
+
+                                <th>Outlier %</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="outlierTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Correlation -->
+
+            <div class="content-card mt-4">
+
+                <h4>Correlation Heatmap</h4>
+
+                <div id="correlationChart"></div>
+
+                <h5 class="mt-4">Strongest Correlations</h5>
+
+                <div id="correlationList"></div>
+
+            </div>
+
+
+            <!-- Categorical -->
+
+            <div class="content-card mt-4">
+
+                <h4>Categorical Analysis</h4>
+
+                <div id="categoricalContainer" class="eda-chart-grid"></div>
+
+            </div>
+
+
+            <!-- Scatter -->
+
+            <div class="content-card mt-4">
+
+                <h4>Relationship Analysis</h4>
+
+                <div id="scatterContainer" class="eda-chart-grid"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/eda.js') }}"></script>
+
+{% endblock %}

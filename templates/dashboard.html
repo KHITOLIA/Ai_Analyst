@@ -1,0 +1,550 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Analyst | Dashboard{% endblock %}
+
+{% block content %}
+
+
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <h4 class="sidebar-brand">✦ AI Analyst</h4>
+
+        <hr>
+
+        <a href="/" class="sidebar-link">🏠 Home</a>
+
+        <a href="/dashboard" class="sidebar-link active">
+            📊 Dashboard
+        </a>
+
+        <a href="/data-explorer" class="sidebar-link">
+            📁 Data Explorer
+        </a>
+
+        <a href="#" class="sidebar-link">
+            🤖 AI Analyst
+        </a>
+
+        <a href="/eda" class="sidebar-link">
+            📈 EDA Analysis
+        </a>
+        
+        <a href="#" class="sidebar-link">
+            📄 Reports
+        </a>
+
+        <div class="sidebar-footer">
+            AI Analyst v1.0
+        </div>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <h2>Dashboard Overview</h2>
+
+                <p class="text-secondary">
+                    Intelligent Dataset Analytics
+                </p>
+
+                {% if profile %}
+
+                <small class="text-primary">
+                    Current Dataset: {{ original_filename }}
+                </small>
+
+                {% endif %}
+
+            </div>
+
+            <a href="/" class="btn btn-primary">
+                + Upload Dataset
+            </a>
+
+        </div>
+
+
+        {% if profile %}
+
+        <!-- KPI Cards -->
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <span>Total Rows</span>
+
+                    <h2>{{ "{:,}".format(profile.total_rows) }}</h2>
+
+                    <small>Records detected</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <span>Total Columns</span>
+
+                    <h2>{{ profile.total_columns }}</h2>
+
+                    <small>Features detected</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <span>Missing Values</span>
+
+                    <h2>{{ profile.quality.missing_cells }}</h2>
+
+                    <small>Empty cells</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <span>Duplicate Rows</span>
+
+                    <h2>{{ profile.quality.duplicate_rows }}</h2>
+
+                    <small>Duplicate records</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Data Quality -->
+
+        <div class="content-card mt-4">
+
+            <h4>Data Quality Overview</h4>
+
+            <p class="text-secondary">
+                Dataset completeness
+            </p>
+
+            <div class="progress" style="height: 14px;">
+
+                <div
+                    class="progress-bar bg-success"
+                    role="progressbar"
+                    style="width: {{ profile.quality.completeness }}%;">
+
+                </div>
+
+            </div>
+
+            <h5 class="mt-3">
+
+                {{ profile.quality.completeness }}% Complete
+
+            </h5>
+
+            <small class="text-secondary">
+
+                {{ profile.quality.total_cells }} total cells
+
+            </small>
+
+        </div>
+
+
+        <!-- Column Types -->
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-md-6">
+
+                <div class="content-card">
+
+                    <h5>Numerical Columns</h5>
+
+                    {% for col in profile.numerical_columns %}
+
+                        <span class="column-tag">{{ col }}</span>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+                            No numerical columns found.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="content-card">
+
+                    <h5>Categorical Columns</h5>
+
+                    {% for col in profile.categorical_columns %}
+
+                        <span class="column-tag">{{ col }}</span>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+                            No categorical columns found.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="content-card">
+
+                    <h5>Datetime Columns</h5>
+
+                    {% for col in profile.datetime_columns %}
+
+                        <span class="column-tag">{{ col }}</span>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+                            No datetime columns found.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="content-card">
+
+                    <h5>Boolean Columns</h5>
+
+                    {% for col in profile.boolean_columns %}
+
+                        <span class="column-tag">{{ col }}</span>
+
+                    {% else %}
+
+                        <p class="text-secondary">
+                            No boolean columns found.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Missing Values -->
+
+        <div class="content-card mt-4">
+
+            <h4>Missing Value Analysis</h4>
+
+            {% if profile.missing_values %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover mt-3">
+
+                    <thead>
+
+                        <tr>
+                            <th>Column</th>
+                            <th>Missing Values</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for column, count in profile.missing_values.items() %}
+
+                        <tr>
+
+                            <td>{{ column }}</td>
+
+                            <td>
+                                <span class="badge bg-danger">
+                                    {{ count }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-success mt-3">
+                    No missing values found!
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Numerical Statistics -->
+
+        <div class="content-card mt-4">
+
+            <h4>Numerical Statistics</h4>
+
+            {% if profile.numerical_summary %}
+
+            <div class="table-responsive mt-3">
+
+                <table class="table table-bordered">
+
+                    <thead>
+
+                        <tr>
+                            <th>Metric</th>
+
+                            {% for column in profile.numerical_summary.keys() %}
+
+                                <th>{{ column }}</th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for metric in ['count', 'mean', 'std', 'min', '25%', '50%', '75%', 'max'] %}
+
+                        <tr>
+
+                            <td><strong>{{ metric }}</strong></td>
+
+                            {% for column, values in profile.numerical_summary.items() %}
+
+                                <td>{{ values.get(metric, '-') }}</td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p class="text-secondary mt-3">
+                    No numerical columns available.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Column Details -->
+
+        <div class="content-card mt-4">
+
+            <h4>Column Information</h4>
+
+            <div class="table-responsive mt-3">
+
+                <table class="table table-hover">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Column</th>
+
+                            <th>Data Type</th>
+
+                            <th>Non-null</th>
+
+                            <th>Missing</th>
+
+                            <th>Unique</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for col in profile.column_details %}
+
+                        <tr>
+
+                            <td>{{ col.name }}</td>
+
+                            <td>{{ col.dtype }}</td>
+
+                            <td>{{ col.non_null }}</td>
+
+                            <td>{{ col.missing }}</td>
+
+                            <td>{{ col.unique }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- Data Preview -->
+
+        <div class="content-card mt-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h4>Dataset Preview</h4>
+
+                <a href="/data-explorer"
+                   class="btn btn-outline-primary btn-sm">
+
+                    View Full Explorer
+
+                </a>
+
+            </div>
+
+            <div class="table-responsive mt-3">
+
+                <table class="table table-striped">
+
+                    <thead>
+
+                        <tr>
+
+                            {% for col in profile.column_details %}
+
+                                <th>{{ col.name }}</th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in profile.first_five %}
+
+                        <tr>
+
+                            {% for col in profile.column_details %}
+
+                                <td>{{ row[col.name] if row[col.name] is not none else '-' }}</td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <form action="/clear-dataset"
+              method="POST"
+              class="mt-4">
+
+            <button class="btn btn-outline-danger"
+                    type="submit"
+                    onclick="return confirm('Remove the uploaded dataset?')">
+
+                Remove Dataset
+
+            </button>
+
+        </form>
+
+
+        {% else %}
+
+        <div class="content-card mt-5 text-center">
+
+            <h4>No Dataset Available</h4>
+
+            <p class="text-secondary">
+                Upload a CSV or Excel file to begin analysis.
+            </p>
+
+            <a href="/" class="btn btn-primary">
+                Upload Dataset
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+{% endblock %}

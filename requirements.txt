@@ -1,0 +1,14 @@
+
+Flask
+python-dotenv
+pandas
+numpy
+openpyxl
+xlrd
+plotly
+scikit-learn
+scipy
+
+langchain
+langchain-core
+langchain-google-genai

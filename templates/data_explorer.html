@@ -1,0 +1,130 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Analyst | Data Explorer{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <h4 class="sidebar-brand">✦ AI Analyst</h4>
+
+        <hr>
+
+        <a href="/" class="sidebar-link">🏠 Home</a>
+
+        <a href="/dashboard" class="sidebar-link">📊 Dashboard</a>
+
+        <a href="/data-explorer" class="sidebar-link active">
+            📁 Data Explorer
+        </a>
+
+        <a href="#" class="sidebar-link">🤖 AI Analyst</a>
+
+        <a href="/eda" class="sidebar-link">
+        📈 EDA Analysis
+        </a>
+        
+        <a href="#" class="sidebar-link">📄 Reports</a>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <h2>Data Explorer</h2>
+
+                <p class="text-secondary">
+                    Explore your uploaded dataset.
+                </p>
+
+            </div>
+
+            <a href="/dashboard" class="btn btn-primary">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="content-card mt-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <h4>Dataset Records</h4>
+
+                <span class="badge bg-primary">
+                    {{ total_rows }} Total Records
+                </span>
+
+            </div>
+
+
+            <div class="table-responsive mt-4">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            {% for column in columns %}
+
+                                <th>{{ column }}</th>
+
+                            {% endfor %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for row in records %}
+
+                        <tr>
+
+                            <td>{{ loop.index }}</td>
+
+                            {% for column in columns %}
+
+                                <td>
+                                    {{ row[column] if row[column] is not none else '-' }}
+                                </td>
+
+                            {% endfor %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="text-secondary">
+
+                Showing first {{ records|length }} records
+                out of {{ total_rows }}.
+
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
