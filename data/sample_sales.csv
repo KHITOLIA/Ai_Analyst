@@ -1,0 +1,21 @@
+Order_ID,Date,Region,Category,Sales,Profit,Quantity,Discount
+1001,2026-01-02,North,Technology,1250,230,4,0.05
+1002,2026-01-03,South,Furniture,860,90,3,0.10
+1003,2026-01-04,East,Office Supplies,420,75,8,0.00
+1004,2026-01-05,West,Technology,2100,410,5,0.05
+1005,2026-01-06,North,Furniture,670,45,2,0.15
+1006,2026-01-07,South,Office Supplies,330,62,7,0.00
+1007,2026-01-08,East,Technology,1780,320,4,0.10
+1008,2026-01-09,West,Furniture,940,115,3,0.05
+1009,2026-01-10,North,Office Supplies,510,88,9,0.00
+1010,2026-01-11,South,Technology,1540,280,3,0.05
+1011,2026-01-12,East,Furniture,720,55,2,0.20
+1012,2026-01-13,West,Office Supplies,390,70,6,0.00
+1013,2026-01-14,North,Technology,1950,375,5,0.05
+1014,2026-01-15,South,Furniture,810,95,4,0.10
+1015,2026-01-16,East,Office Supplies,460,82,8,0.00
+1016,2026-01-17,West,Technology,2250,430,5,0.05
+1017,2026-01-18,North,Furniture,690,48,2,0.15
+1018,2026-01-19,South,Office Supplies,350,66,7,0.00
+1019,2026-01-20,East,Technology,1680,305,4,0.10
+1020,2026-01-21,West,Furniture,990,125,3,0.05
