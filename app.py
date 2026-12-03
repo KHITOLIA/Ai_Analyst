@@ -412,6 +412,37 @@ def ai_analyst_chat():
 
 
 
+
+@app.route("/api/report/download")
+def download_analysis_report():
+    filename, file_path = get_current_dataset()
+    if not file_path:
+        return jsonify({"success": False, "error": "Upload a dataset first."}), 400
+    try:
+        import io
+        import json
+        from datetime import datetime, timezone
+        df = DataLoader.load_dataset(file_path)
+        df = DataPreprocessor.clean_column_names(df)
+        report = {
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "source_file": session.get("original_filename", filename),
+            "profile": DataProfiler.generate_profile(df),
+            "eda": EDAEngine.analyze(df),
+        }
+        buffer = io.BytesIO(json.dumps(report, indent=2, default=str).encode("utf-8"))
+        from flask import send_file
+        return send_file(
+            buffer,
+            mimetype="application/json",
+            as_attachment=True,
+            download_name="ai_analyst_report.json",
+        )
+    except Exception:
+        app.logger.exception("Report generation failed")
+        return jsonify({"success": False, "error": "Could not generate report."}), 500
+
+
 # ==========================================
 # MACHINE LEARNING LAB
 # ==========================================
