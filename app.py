@@ -411,6 +411,69 @@ def ai_analyst_chat():
         }), 500
 
 
+
+# ==========================================
+# MACHINE LEARNING LAB
+# ==========================================
+
+@app.route("/ml-lab")
+def ml_lab_page():
+    filename, file_path = get_current_dataset()
+    if not file_path:
+        flash("Upload a dataset first.", "warning")
+        return redirect(url_for("home"))
+    df = DataLoader.load_dataset(file_path)
+    df = DataPreprocessor.clean_column_names(df)
+    return render_template(
+        "ml_lab.html",
+        columns=list(df.columns),
+        filename=session.get("original_filename", filename),
+    )
+
+
+@app.route("/api/ml/train", methods=["POST"])
+def api_ml_train():
+    filename, file_path = get_current_dataset()
+    if not file_path:
+        return jsonify({"success": False, "error": "Upload a dataset first."}), 400
+
+    payload = request.get_json(silent=True) or {}
+    target = payload.get("target")
+    features = payload.get("features")
+    task = payload.get("task", "classification")
+    model_name = payload.get("model", "random_forest")
+    test_size = payload.get("test_size", 0.2)
+
+    if not isinstance(target, str) or not target:
+        return jsonify({"success": False, "error": "Select a target column."}), 400
+    if not isinstance(features, list) or not features:
+        return jsonify({"success": False, "error": "Select at least one feature column."}), 400
+    if len(features) > 30:
+        return jsonify({"success": False, "error": "Select no more than 30 feature columns."}), 400
+
+    try:
+        df = DataLoader.load_dataset(file_path)
+        df = DataPreprocessor.clean_column_names(df)
+        from modules.ml_engine import MLEngine
+        result = MLEngine.train(
+            df=df,
+            target=target,
+            features=features,
+            task=task,
+            model_name=model_name,
+            test_size=test_size,
+        )
+        return jsonify({"success": True, "result": result})
+    except ValueError as error:
+        return jsonify({"success": False, "error": str(error)}), 400
+    except Exception:
+        app.logger.exception("ML training failed")
+        return jsonify({
+            "success": False,
+            "error": "Model training failed. Check the server logs and selected columns."
+        }), 500
+
+
 if __name__ == "__main__":
 
     app.run(
