@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Machine Learning Lab{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div><h2>Machine Learning Lab</h2><p class="text-secondary mb-0">Train a baseline model on {{ filename }}</p></div>
+    <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </div>
+  <div class="content-card p-4">
+    <form id="mlForm">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="task">Problem type</label>
+          <select class="form-select" id="task"><option value="classification">Classification</option><option value="regression">Regression</option></select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="target">Target column</label>
+          <select class="form-select" id="target" required>{% for column in columns %}<option value="{{ column }}">{{ column }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="model">Algorithm</label>
+          <select class="form-select" id="model"><option value="random_forest">Random Forest</option><option value="linear">Linear / Logistic Regression</option></select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="testSize">Test data (%)</label>
+          <select class="form-select" id="testSize"><option value="0.2">20%</option><option value="0.25">25%</option><option value="0.3">30%</option></select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Feature columns</label>
+          <div class="row g-2">{% for column in columns %}<div class="col-sm-6 col-lg-4"><label class="form-check"><input class="form-check-input feature-check" type="checkbox" value="{{ column }}" {% if not loop.first %}checked{% endif %}> <span class="form-check-label">{{ column }}</span></label></div>{% endfor %}</div>
+          <small class="text-secondary">Select the columns used to predict the target. The target itself cannot be a feature.</small>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-4" id="trainBtn" type="submit">Train model</button>
+    </form>
+  </div>
+  <div id="mlError" class="alert alert-danger mt-3 d-none"></div>
+  <div id="mlResults" class="content-card p-4 mt-3 d-none">
+    <h4>Evaluation results</h4><p id="mlSummary" class="text-secondary"></p>
+    <div id="mlMetrics" class="row g-3 mb-3"></div>
+    <h5>Sample predictions</h5><div class="table-responsive"><table class="table table-sm" id="predictionTable"></table></div>
+    <p class="small text-secondary" id="mlNote"></p>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/ml_lab.js') }}"></script>
+{% endblock %}
